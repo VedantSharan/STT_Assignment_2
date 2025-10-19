@@ -1,0 +1,23 @@
+digraph CFG {
+  node [shape=rectangle, fontname="Courier", fontsize=10];
+  rankdir=TB;
+
+  B0 [label="B0:\\n  int main()\\n  int secret_number = 42\\n  int guess\\n  int attempts = 0\\n  int game_over = 0\\n  printf(\"Guess the number (1-100): \")\\n  while (!game_over)"];
+  B1 [label="B1:\\n  scanf(\"%d\", &guess)\\n  attempts = attempts + 1\\n  if (guess == secret_number)"];
+  B2 [label="B2:\\n  printf(\"Correct! Attempts: %d\\n\", attempts)\\n  game_over = 1\\n  else if (guess \> secret_number)"];
+  B3 [label="B3:\\n  printf(\"Too high! \")\\n  else"];
+  B4 [label="B4:\\n  printf(\"Too low! \")\\n  if (!game_over)"];
+  B5 [label="B5:\\n  printf(\"Try again: \")\\n  return 0"];
+
+  B0 -> B1;
+  B0 -> B1 [label="loop"];
+  B1 -> B0 [label="back"];
+  B1 -> B2;
+  B1 -> B2 [label="true"];
+  B1 -> B3 [label="false"];
+  B2 -> B3;
+  B2 -> B3 [label="true"];
+  B2 -> B4 [label="false"];
+  B3 -> B4;
+  B4 -> B5;
+}

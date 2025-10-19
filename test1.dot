@@ -1,0 +1,17 @@
+digraph CFG {
+  node [shape=rectangle, fontname="Courier", fontsize=10];
+  rankdir=TB;
+
+  B0 [label="B0:\\n  int main()\\n  int arr\[5\] =\\n  3, 1, 4, 1, 5\\n  int n = 5\\n  int sum = 0\\n  float avg\\n  int max = arr\[0\]\\n  int min = arr\[0\]\\n  int i\\n  for(i = 0"];
+  B1 [label="B1:\\n  i \< n\\n  i++)\\n  sum = sum + arr\[i\]\\n  if (arr\[i\] \> max)"];
+  B2 [label="B2:\\n  max = arr\[i\]\\n  if (arr\[i\] \< min)"];
+  B3 [label="B3:\\n  min = arr\[i\]\\n  avg = (float)sum / n\\n  printf(\"Sum: %d, Avg: %.2f, Max: %d, Min: %d\\n\", sum, avg, max, min)\\n  return 0"];
+
+  B0 -> B1;
+  B0 -> B1 [label="loop"];
+  B1 -> B0 [label="back"];
+  B1 -> B2;
+  B1 -> B2 [label="true"];
+  B1 -> B3 [label="false"];
+  B2 -> B3;
+}
