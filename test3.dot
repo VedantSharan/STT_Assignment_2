@@ -1,0 +1,37 @@
+digraph CFG {
+  node [shape=rectangle, fontname="Courier", fontsize=10];
+  rankdir=TB;
+
+  B0 [label="B0:\\n  int main()\\n  int choice\\n  float num1, num2, result\\n  int continue_calc = 1\\n  while (continue_calc)"];
+  B1 [label="B1:\\n  printf(\"\\n1. Add\\n2. Subtract\\n3. Multiply\\n4. Divide\\n5. Exit\\n\")\\n  printf(\"Enter choice: \")\\n  scanf(\"%d\", &choice)\\n  if (choice \>= 1 && choice \<= 4)"];
+  B2 [label="B2:\\n  printf(\"Enter two numbers: \")\\n  scanf(\"%f %f\", &num1, &num2)\\n  switch(choice)"];
+  B3 [label="B3:\\n  case 1:\\n  result = num1 + num2\\n  break"];
+  B4 [label="B4:\\n  case 2:\\n  result = num1 - num2\\n  break"];
+  B5 [label="B5:\\n  case 3:\\n  result = num1 * num2\\n  break"];
+  B6 [label="B6:\\n  case 4:\\n  if (num2 != 0)"];
+  B7 [label="B7:\\n  result = num1 / num2\\n  else"];
+  B8 [label="B8:\\n  printf(\"Error: Division by zero!\\n\")\\n  result = 0\\n  break"];
+  B9 [label="B9:\\n  case 5:\\n  continue_calc = 0\\n  break"];
+  B10 [label="B10:\\n  default:\\n  printf(\"Invalid choice!\\n\")\\n  result = -1\\n  if (choice \>= 1 && choice \<= 4)"];
+  B11 [label="B11:\\n  printf(\"Result: %.2f\\n\", result)\\n  printf(\"Goodbye!\\n\")\\n  return 0"];
+
+  B0 -> B1;
+  B0 -> B1 [label="loop"];
+  B1 -> B0 [label="back"];
+  B1 -> B2;
+  B1 -> B2 [label="true"];
+  B1 -> B3 [label="false"];
+  B2 -> B3;
+  B2 -> B3 [label="true"];
+  B2 -> B4 [label="false"];
+  B3 -> B4;
+  B4 -> B5;
+  B5 -> B6;
+  B6 -> B7;
+  B6 -> B7 [label="true"];
+  B6 -> B8 [label="false"];
+  B7 -> B8;
+  B8 -> B9;
+  B9 -> B10;
+  B10 -> B11;
+}
